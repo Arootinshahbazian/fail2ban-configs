@@ -1,0 +1,24 @@
+# Nginx + WordPress jails. Copy to /etc/fail2ban/jail.d/nginx-wordpress.local
+# Adjust logpath to where your sites log (one path per line, wildcards allowed).
+
+# Failed HTTP basic auth (e.g. a protected wp-admin or staging site). Filter ships with fail2ban.
+[nginx-http-auth]
+enabled  = true
+port     = http,https
+logpath  = /var/log/nginx/*error.log
+
+# Scanners looking for phpMyAdmin, admin panels etc. Filter ships with fail2ban.
+[nginx-botsearch]
+enabled  = true
+port     = http,https
+logpath  = /var/log/nginx/*access.log
+maxretry = 10
+
+# Repeated failed WordPress logins and XML-RPC abuse. Filter: filter.d/wordpress-login.conf
+[wordpress-login]
+enabled  = true
+port     = http,https
+filter   = wordpress-login
+logpath  = /var/log/nginx/*access.log
+maxretry = 6
+findtime = 5m

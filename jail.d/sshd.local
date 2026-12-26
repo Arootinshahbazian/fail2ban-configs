@@ -1,0 +1,9 @@
+# SSH brute-force protection. Copy to /etc/fail2ban/jail.d/sshd.local
+
+[sshd]
+enabled  = true
+port     = ssh
+# If SSH listens on another port, list it:  port = 2222
+# On Debian 12+, Ubuntu 22.04+ and RHEL 9 the SSH log lives in the journal:
+backend  = systemd
+maxretry = 4
