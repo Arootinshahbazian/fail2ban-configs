@@ -1,0 +1,21 @@
+# Global defaults. Copy to /etc/fail2ban/jail.d/00-defaults.local
+# Never edit jail.conf: package updates overwrite it.
+
+[DEFAULT]
+# Your own static IPs / office ranges, so you never ban yourself
+ignoreip = 127.0.0.1/8 ::1
+#          203.0.113.10 198.51.100.0/24
+
+# 5 failures within 10 minutes -> banned for 1 hour
+findtime = 10m
+maxretry = 5
+bantime  = 1h
+
+# Repeat offenders get longer bans each time (1h, 2h, 4h ... up to 1 week)
+bantime.increment = true
+bantime.factor    = 2
+bantime.maxtime   = 1w
+
+# Use nftables on modern systems; change to iptables-multiport on older ones
+banaction = nftables-multiport
+banaction_allports = nftables-allports
